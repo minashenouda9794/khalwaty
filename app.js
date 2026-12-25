@@ -20054,7 +20054,7 @@ function generateOrthodoxTafsir(ref, text) {
 
   // ضعي هنا رابط الـ Worker (https://....workers.dev) بين العلامتين
 
-  var TAFSIR_WORKER_URL = 'https://khalwaty-tafsir.vivian00shafik.workers.dev';
+  var TAFSIR_WORKER_URL = 'https://khalwaty-tafsir.minashenouda9794.workers.dev';
   /* معرّف جهاز صامت للحصة — بدون زر دخول */
   function khEnsureDeviceUser() {
     try {

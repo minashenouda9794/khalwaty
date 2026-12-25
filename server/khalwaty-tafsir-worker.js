@@ -2,7 +2,6 @@ const VERSION = "12.0";
 const MODEL = "@cf/meta/llama-3.1-8b-instruct";
 
 const ORIGINS = [
-  "https://vivian00shafik-crypto.github.io",
   "https://minashenouda9794.github.io",
   "http://localhost:3000",
   "http://127.0.0.1:5500"
