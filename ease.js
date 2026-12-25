@@ -251,4 +251,40 @@
   function soon() { var q = document.querySelector('#openIcons .daily-item[onclick*="qithara"]'); if (q) q.setAttribute('data-soon', '1'); }
   wrap('renderDailyIcons', function (old, a) { var r = old.apply(this, a); soon(); return r; });
   soon();
+
+  /* على اللاب: كليك يمين بدل الضغط المطوّل لقراءة المزمور (الكود الأصلي بيدعمه) */
+  wrap('openPsalmSelector', function (old, a) {
+    var r = old.apply(this, a);
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      var w = document.createTreeWalker($('psalmModal'), NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (n.nodeValue.indexOf('اضغط مطوّلًا') >= 0) n.nodeValue = n.nodeValue.replace('اضغط مطوّلًا', 'كليك يمين');
+    }
+    return r;
+  });
+
+  /* ---------- الكيبورد على اللاب ----------
+     Enter يفتح أي أيقونة، Esc يقفل النافذة، Ctrl+K يفتح البحث */
+  var KEYS = '.daily-item,.service-item,.text-box,.wheel-hotspot,#currentDate';
+  function keys() {
+    document.querySelectorAll(KEYS).forEach(function (e) {
+      if (e.hasAttribute('data-kh-key')) return;
+      e.setAttribute('data-kh-key', ''); e.tabIndex = 0; e.setAttribute('role', 'button');
+      var c = e.querySelector('input[type=checkbox]'); if (c) c.tabIndex = -1;
+    });
+  }
+  wrap('renderDailyIcons', function (old, a) { var r = old.apply(this, a); keys(); return r; });
+  wrap('renderServices', function (old, a) { var r = old.apply(this, a); keys(); return r; });
+  keys();
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.code === 'KeyK') {
+      e.preventDefault(); if (!document.querySelector('.kh-sheet')) openSearch(); return;
+    }
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t.hasAttribute && t.hasAttribute('data-kh-key')) { e.preventDefault(); t.click(); return; }
+    if (e.key !== 'Escape' || document.querySelector('.kh-sheet')) return;
+    /* وأنت بتكتب: أول Esc يسيب الخانة بس، عشان الكلام ما يضيعش */
+    if (/^(TEXTAREA|INPUT|SELECT)$/.test(t.nodeName) || t.isContentEditable) { t.blur(); return; }
+    var open = document.querySelectorAll('.modal.active'), m = open[open.length - 1], x = m && m.querySelector('.modal-close');
+    if (x) x.click();
+  });
 })();
